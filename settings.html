@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitcher Chat Overlay - Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎮 Twitcher Chat Overlay</h1>
+      <p class="subtitle">iMessage-style Twitch chat for OBS/vMix</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="status-indicator">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Server Stopped</span>
+      </div>
+      <div class="server-controls">
+        <button id="start-btn" class="btn btn-primary">Start Server</button>
+        <button id="stop-btn" class="btn btn-secondary" disabled>Stop Server</button>
+      </div>
+    </div>
+
+    <form id="settings-form">
+      <div class="form-group">
+        <label for="username">Twitch Username</label>
+        <input type="text" id="username" placeholder="your_username" required>
+        <small>Your Twitch account username (lowercase)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="oauth">OAuth Token</label>
+        <input type="password" id="oauth" placeholder="oauth:xxxxxxxxxxxxx" required>
+        <small>
+          Get your token from 
+          <a href="#" id="token-link">twitchtokengenerator.com</a>
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="channel">Channel to Monitor</label>
+        <input type="text" id="channel" placeholder="channel_name" required>
+        <small>Twitch channel name (without #)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="port">WebSocket Port</label>
+        <input type="number" id="port" placeholder="9999" min="1024" max="65535" required>
+        <small>Port for WebSocket server (default: 9999)</small>
+      </div>
+
+      <button type="submit" class="btn btn-save">💾 Save Settings</button>
+    </form>
+
+    <div class="overlay-section">
+      <h3>📺 OBS/vMix Setup</h3>
+      <div class="url-display">
+        <input type="text" id="overlay-url" readonly>
+        <button id="copy-url-btn" class="btn btn-secondary">Copy</button>
+      </div>
+      <button id="preview-btn" class="btn btn-secondary">👁️ Preview Overlay</button>
+      <small>Add this URL as a Browser Source in OBS (1920x1080)</small>
+    </div>
+
+    <footer>
+      <p>Made with ❤️ for streamers</p>
+    </footer>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

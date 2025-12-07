@@ -1,0 +1,269 @@
+/* ============================================
+   CSS Variables
+   ============================================ */
+:root {
+  /* Bubble colors */
+  --bubble-me: #0b93ff;
+  --bubble-me-text: #ffffff;
+  --bubble-other: #e5e5ea;
+  --bubble-other-text: #000000;
+  
+  /* Chat background */
+  --chat-bg: rgba(20, 20, 20, 0.75);
+  
+  /* Text colors */
+  --sender-label-color: #8e8e93;
+  --timestamp-color: #8e8e93;
+  
+  /* Border radius */
+  --border-radius-big: 18px;
+  --border-radius-small: 4px;
+  
+  /* Spacing */
+  --bubble-spacing: 2px;
+  --group-spacing: 16px;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: transparent;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ============================================
+   Chat Wrapper (Full Screen Container)
+   ============================================ */
+.chat-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 20px;
+  pointer-events: none;
+}
+
+/* ============================================
+   Chat Window
+   ============================================ */
+.chat-window {
+  width: 360px;
+  max-height: 540px;
+  background: var(--chat-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+  position: relative;
+  
+  /* Transition for fade and slide */
+  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Hidden state - slide out to the right and fade */
+.chat-window.hidden {
+  opacity: 0;
+  transform: translateX(100px);
+}
+
+/* ============================================
+   Scroll Area
+   ============================================ */
+.chat-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  
+  /* Mask gradient for fading top messages */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 60px, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 60px, black 100%);
+  
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.chat-scroll::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Opera */
+}
+
+/* Show scrollbar on hover (optional) */
+.chat-scroll:hover {
+  scrollbar-width: thin;
+}
+
+.chat-scroll:hover::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+/* ============================================
+   Messages Container
+   ============================================ */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--group-spacing);
+  min-height: min-content;
+  overflow: visible;
+}
+
+/* ============================================
+   Message Groups
+   ============================================ */
+.message-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bubble-spacing);
+  overflow: visible;
+  padding: 0 2px;
+}
+
+.message-group.me {
+  align-items: flex-end;
+}
+
+.message-group.other {
+  align-items: flex-start;
+}
+
+/* ============================================
+   Sender Label
+   ============================================ */
+.sender-label {
+  font-size: 11px;
+  color: var(--sender-label-color);
+  padding: 0 12px 4px;
+  font-weight: 500;
+}
+
+/* ============================================
+   Chat Bubbles
+   ============================================ */
+.bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  animation: bubblePopIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: background 0.5s ease-out, color 0.5s ease-out;
+}
+
+/* Bubbles from "me" (streamer) */
+.message-group.me .bubble {
+  background: var(--bubble-me);
+  color: var(--bubble-me-text);
+  border-radius: var(--border-radius-big) var(--border-radius-big) var(--border-radius-small) var(--border-radius-big);
+}
+
+/* First bubble in "me" group */
+.message-group.me .bubble:first-of-type {
+  border-radius: var(--border-radius-big) var(--border-radius-big) var(--border-radius-small) var(--border-radius-big);
+}
+
+/* Middle bubbles in "me" group */
+.message-group.me .bubble:not(:first-of-type):not(:last-of-type) {
+  border-radius: var(--border-radius-big) var(--border-radius-small) var(--border-radius-small) var(--border-radius-big);
+}
+
+/* Last bubble in "me" group (when multiple) */
+.message-group.me .bubble:last-of-type:not(:first-of-type) {
+  border-radius: var(--border-radius-big) var(--border-radius-small) var(--border-radius-big) var(--border-radius-big);
+}
+
+/* Bubbles from "other" (viewers) */
+.message-group.other .bubble {
+  background: var(--bubble-other);
+  color: var(--bubble-other-text);
+  border-radius: var(--border-radius-big) var(--border-radius-big) var(--border-radius-big) var(--border-radius-small);
+}
+
+/* First bubble in "other" group */
+.message-group.other .bubble:first-of-type {
+  border-radius: var(--border-radius-big) var(--border-radius-big) var(--border-radius-big) var(--border-radius-small);
+}
+
+/* Middle bubbles in "other" group */
+.message-group.other .bubble:not(:first-of-type):not(:last-of-type) {
+  border-radius: var(--border-radius-small) var(--border-radius-big) var(--border-radius-big) var(--border-radius-small);
+}
+
+/* Last bubble in "other" group (when multiple) */
+.message-group.other .bubble:last-of-type:not(:first-of-type) {
+  border-radius: var(--border-radius-small) var(--border-radius-big) var(--border-radius-big) var(--border-radius-big);
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes bubblePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shinyGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px 5px rgba(11, 147, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 30px 8px rgba(11, 147, 255, 0.8);
+  }
+}
+
+/* Highlight effect for new messages */
+.bubble.highlight {
+  background: linear-gradient(135deg, #9146FF 0%, #772CE8 50%, #9146FF 100%) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+@media (max-width: 400px) {
+  .chat-window {
+    width: calc(100vw - 40px);
+  }
+}
+
+@media (max-height: 700px) {
+  .chat-window {
+    max-height: calc(100vh - 40px);
+  }
+}

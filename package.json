@@ -1,0 +1,61 @@
+{
+  "name": "twitcher-websocket-relay",
+  "version": "1.0.0",
+  "description": "Twitch chat to WebSocket relay server for iMessage-inspired overlay",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "electron": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.twitcher.overlay",
+    "productName": "Twitcher Chat Overlay",
+    "files": [
+      "main.js",
+      "server.js",
+      "imessage-overlay.html",
+      "imessage-overlay.css",
+      "imessage-overlay.js",
+      "settings.html",
+      "settings.css",
+      "settings.js",
+      "preload.js",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  },
+  "keywords": [
+    "twitch",
+    "websocket",
+    "chat",
+    "overlay",
+    "electron"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "tmi.js": "^1.8.5",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
